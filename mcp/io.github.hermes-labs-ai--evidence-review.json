@@ -1,0 +1,10 @@
+{
+  "serverId": "io.github.hermes-labs-ai/evidence-review",
+  "date": "2026-12-13",
+  "version": "1.2.0",
+  "selfPublished": true,
+  "config": {
+    "type": "streamable-http",
+    "url": "https://hermes-labs.ai/api/mcp"
+  }
+}

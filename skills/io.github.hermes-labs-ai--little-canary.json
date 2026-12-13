@@ -1,0 +1,9 @@
+{
+  "skillId": "io.github.hermes-labs-ai/little-canary",
+  "date": "2026-12-13",
+  "source": {
+    "url": "https://github.com/hermes-labs-ai/little-canary.git",
+    "path": ".agents/skills/little-canary",
+    "ref": "5587b5565e90057785c3f30a03f58337cfeadee6"
+  }
+}
