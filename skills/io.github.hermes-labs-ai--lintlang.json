@@ -1,9 +1,9 @@
 {
   "skillId": "io.github.hermes-labs-ai/lintlang",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "source": {
     "url": "https://github.com/hermes-labs-ai/lintlang.git",
     "path": "skills/lintlang",
-    "ref": "cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9"
+    "ref": "2cfca2ca0a88ec0d081aee5c471584008923c8ca"
   }
 }

@@ -1,6 +1,15 @@
 # AI Registry — Hermes Labs
 
-Organization repository for the [AI Registry](https://github.com/eclipsefdn-ai-registry/ai-registry-core), maintained by [Hermes Labs](https://hermes-labs.ai). Contains approvals for AI artifacts published or approved by Hermes Labs.
+[Hermes Labs](https://hermes-labs.ai) maintains [these entries in the Eclipse AI Registry](https://ai.open-vsx.org/orgs/hermes-labs). Hermes Labs approved the entries here. Check the **Approvals** section of each listing for the organizations that approved it.
+
+## Check an installation
+
+The [registry CLI](https://github.com/eclipsefdn-ai-registry/ai-registry-core/tree/main/cli) shows the source and approver before installing. Compare the commit with the corresponding file below. The registry may take time to publish a change. The skill and plugin provide instructions. Their command-line tools are separate installs.
+
+- **[LintLang](skills/io.github.hermes-labs-ai--lintlang.json)** uses [LintLang 0.10.0](https://pypi.org/project/lintlang/0.10.0/). Ask it to check whether `AGENTS.md` and `CLAUDE.md` disagree. Look for one scan with both paths and `--orchestration`. Two individual scans can both pass despite a direct conflict.
+- **[SuperSearch](plugins/io.github.hermes-labs-ai--supersearch.json)** works with [hermes-supersearch 0.13.1](https://pypi.org/project/hermes-supersearch/0.13.1/). For a saved search, first check that `supersearch --help` lists `receipt-coverage`. Stop if it is missing. Version 0.11.1 can treat the command name as a public search query.
+
+If the registry CLI reports that Claude Code already has SuperSearch at a different commit, check the installed name with `claude plugin list`. For `io.github.hermes-labs-ai.supersearch@ai-registry-hermes-labs`, follow the CLI's uninstall and reinstall steps, then start a new session. Other marketplaces may supply a different plugin.
 
 ## Documentation
 
