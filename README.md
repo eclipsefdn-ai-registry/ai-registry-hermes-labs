@@ -2,6 +2,31 @@
 
 [Hermes Labs](https://hermes-labs.ai) maintains [these entries in the Eclipse AI Registry](https://ai.open-vsx.org/orgs/hermes-labs). Hermes Labs approved the entries here. Check the **Approvals** section of each listing for the organizations that approved it.
 
+## Install skills in a Theia workspace
+
+Theia AI [scans the workspace’s `.agents/skills` directory](https://github.com/eclipse-theia/theia/blob/2e160c34663150befcf12272a9504583402c691d/packages/ai-core/src/browser/skill-service.ts#L293-L298). The stock Theia IDE feeds did not list these skills on December 14, 2026. Workspace discovery works independently of that listing.
+
+Review the [LintLang](skills/io.github.hermes-labs-ai--lintlang.json) or [Little Canary](skills/io.github.hermes-labs-ai--little-canary.json) source pin first. From the workspace root, run the command for the skill you want with Node.js 22.20 or later:
+
+```sh
+npx @eclipsefdn/ai-registry@0.1.0 install skill io.github.hermes-labs-ai/lintlang --agent universal --require-approval-from hermes-labs
+npx @eclipsefdn/ai-registry@0.1.0 install skill io.github.hermes-labs-ai/little-canary --agent universal --require-approval-from hermes-labs
+```
+
+The approval flag checks for Hermes Labs’ own approval. Confirm the source and commit in the prompt, then choose **Project**. You can decline the optional find-skills install. Check `.agents/skills/<name>/SKILL.md` before using it. Other agents that read this directory can also load the skill. In a headless test with a clean workspace, Theia AI 1.78.0’s skill service found both `lintlang` and `little-canary`.
+
+## Install SuperSearch in Claude Code
+
+The registry generates a [Claude Code marketplace](https://ai.open-vsx.org/api/v1/orgs/hermes-labs/marketplace.json) from this organization’s plugin approvals. Check `claude plugin list` first to avoid installing a second copy.
+
+```sh
+claude plugin marketplace add https://ai.open-vsx.org/api/v1/orgs/hermes-labs/marketplace.json
+claude plugin install io.github.hermes-labs-ai.supersearch@ai-registry-hermes-labs
+claude plugin list
+```
+
+Look for the full plugin ID above and an enabled status. In a fresh profile, Claude Code 2.1.346 installed version 0.13.1. The installed `skills/supersearch/SKILL.md` matched the [approved revision](https://github.com/hermes-labs-ai/supersearch/blob/e7ce51227503e1f0e3043476123aa20443803313/skills/supersearch/SKILL.md) byte for byte (SHA-256 `c3698376bafa176db47703981cf9bb331342020d5817f8611ab942cb553eaf22`).
+
 ## Check an installation
 
 The [registry CLI](https://github.com/eclipsefdn-ai-registry/ai-registry-core/tree/main/cli) shows the source and approver before installing. Compare the commit with the corresponding file below. The registry may take time to publish a change. The skills and plugin provide instructions. Install their command-line tools separately or use the indicated `uvx` command.
