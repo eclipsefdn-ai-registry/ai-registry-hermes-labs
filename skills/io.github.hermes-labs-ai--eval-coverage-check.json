@@ -1,0 +1,9 @@
+{
+  "skillId": "io.github.hermes-labs-ai/eval-coverage-check",
+  "date": "2026-12-16",
+  "source": {
+    "url": "https://github.com/hermes-labs-ai/eval-coverage-check-gemini.git",
+    "path": "skills/eval-coverage-check",
+    "ref": "d070a97a79113d523db8f082de2f0c281e02008a"
+  }
+}
