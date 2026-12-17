@@ -1,0 +1,9 @@
+{
+  "skillId": "io.github.hermes-labs-ai/hermes-rubric",
+  "date": "2026-12-17",
+  "source": {
+    "url": "https://github.com/hermes-labs-ai/hermes-rubric.git",
+    "path": "skills/hermes-rubric",
+    "ref": "9376f4b0c2a31dcc9f80fda154243c8e4ac1428f"
+  }
+}
